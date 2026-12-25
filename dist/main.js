@@ -5,10 +5,11 @@
   const story = one('.story');
   const topbar = one('#topbar');
   const scenes = all('.stage .scene');
-  // Preserve published scene links when inserting an unnumbered chapter.
-  const pages = [one('#about'), ...all('main > .chapter:not(#independence, #cost-of-error)')];
-  // Keep the original finale link (?scene=16) after retiring the price section.
-  pages.push(one('#contact'));
+  // Published ?scene=6…16 URLs keep their destinations even when sections move.
+  const pages = [
+    '#about', '#situations', '#interests', '#simpler', '#economy', '#result-work',
+    '#expertise', '#projects', '#cooperation', '#contact', '#contact'
+  ].map(one);
   const portraitIndex = scenes.length;
   const steps = all('.steps button');
   // Alternate portraits can be compared on the same layout via direct links.
