@@ -1,19 +1,27 @@
+.cases{
+  --night:#080b10;--line:#ffffff30;--floor:clamp(1.5rem,2.55vw,3.25rem);
+  display:grid;grid-template-columns:minmax(0,1fr);background:var(--night);color:#fdfcf9;
+  touch-action:pan-y pinch-zoom
+}
 .cases [hidden]{display:none}
-.cases-cover{position:relative;isolation:isolate;background:#070f1a;color:#fff;overflow:hidden;touch-action:pan-y pinch-zoom}
+.cases-cover{grid-area:1/1;position:relative;isolation:isolate;overflow:hidden}
 .cases-photo,.cases-cover::after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:74% center;z-index:-2}
 .cases-photo{transition:opacity .58s ease}
 .cases-photo.coffee{opacity:0}
 .cases.second .coffee{opacity:1}
-.cases-cover::after{content:"";z-index:-1;background:linear-gradient(90deg,#0309118c 0%,#02091155 44%,transparent 67%),linear-gradient(0deg,#040815bd,transparent 24%)}
-.cases-stage{min-height:clamp(32rem,47vw,53rem);display:flex;flex-direction:column;align-items:flex-start;padding-block:clamp(3.25rem,6vw,7.5rem) clamp(1.5rem,2.55vw,3.25rem)}
+.cases-cover::after{content:"";z-index:-1;background:linear-gradient(to top,var(--night) 1%,transparent 32%),linear-gradient(90deg,#0309118c 0%,#02091155 44%,transparent 67%)}
+.cases-stage{min-height:clamp(32rem,47vw,53rem);display:flex;flex-direction:column;align-items:flex-start;padding-block:clamp(3.25rem,6vw,7.5rem) calc(var(--floor) + 48px)}
 .cases-label{font-size:.875rem;font-weight:600;display:flex;gap:1.3em;align-items:center;letter-spacing:.21em;text-transform:uppercase;margin-bottom:clamp(1.4rem,2.2vw,3rem)}
 .cases-label::before{content:"";background:var(--accent-on-dark);width:3.6em;height:2px}
-.cases-hook h2{font:700 clamp(4rem,8.35vw,9.7rem)/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:-.07em;white-space:nowrap;color:#fdfcf9;text-align:left}
-.cases-hook h2 span{color:#c73d43;letter-spacing:-.085em;margin-left:-.035em}
-.cases-hook em{display:block;font:italic .448em/1.14 Georgia,'Times New Roman',serif;letter-spacing:-.03em;margin-top:.1em}
+.cases-hook h2{font:700 clamp(4rem,8.35vw,9.7rem)/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:.012em;word-spacing:-.075em;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fdfcf9;text-align:left}
+.cases-hook h2 span{color:#c73d43;position:relative;bottom:.09em;margin-inline:-.035em .065em}
+.cases-hook em{display:block;font:italic .448em/1.14 Georgia,'Times New Roman',serif;letter-spacing:-.03em;word-spacing:normal;margin-top:.1em}
 .cases-hook p{font-weight:600;font-size:clamp(1.25rem,2vw,2.25rem);line-height:1.23;letter-spacing:-.028em;max-width:21em;margin:clamp(2rem,3.5vw,4rem) 0 2.5rem;text-wrap:balance;text-shadow:0 1px 8px #0009}
 .cases-controls,.cases-toggle,.cases-pager,.cases-pager button,.cases-next{display:flex;align-items:center}
-.cases-controls{width:100%;justify-content:space-between;margin-top:auto;font-size:var(--nav);font-weight:500}
+/* Reserve the controls' height in the cover so the photo keeps its framing. */
+.cases-controls{grid-area:1/1;overflow-anchor:none;align-self:end;z-index:1;justify-content:space-between;margin-bottom:var(--floor);font-size:var(--nav);font-weight:500}
+#cases-body[hidden]+.cases-controls .cases-next{display:none}
+#cases-body:not([hidden])+.cases-controls{grid-area:3/1;border-top:1px solid var(--line);padding-top:1.5rem;margin-top:clamp(2rem,4vw,5rem)}
 .cases svg{stroke:currentColor;stroke-width:1.8;fill:none;flex-shrink:0}
 .cases-controls button{min-height:48px;transition:color .22s}
 .cases-controls button:hover{color:#ff968f}
@@ -25,39 +33,45 @@
 .cases-pager button{width:50px;justify-content:center}
 .cases-pager button:last-child{margin-right:-10px}
 .cases-pager [aria-hidden=true]:not(svg){opacity:.78}
-#cases-body{padding-top:clamp(2.25rem,4.7vw,6rem);border-bottom:1px solid var(--line)}
+#cases-body{grid-area:2/1;position:relative;margin-top:-2rem;color:#d6d8dc;letter-spacing:normal}
+.cases-story :is(h3,h4,dd){color:#fdfcf9}
 .cases-story{display:grid;grid-template-columns:1.34fr 1fr;gap:7%;font-size:clamp(1rem,1.34vw,1.375rem);line-height:1.43;text-wrap:pretty}
 .cases-story h3{font-size:clamp(2rem,3.15vw,3.7rem);letter-spacing:-.055em}
-.cases-story h3 span{color:var(--accent)}
+.cases-story h3 span{color:#ff837b}
 .cases-story p{margin-top:1em}
 .cases-story h3+p{margin-top:1.6em}
 .cases-summary h4{margin:.16em 0 1em;font-size:clamp(1.55rem,2.35vw,2.75rem);line-height:1.1;letter-spacing:-.045em}
 .cases-summary dl{margin:0;font-size:.96em}
 .cases-summary dl div{display:flex;justify-content:space-between;align-items:baseline;gap:1em;padding-block:.72em;border-bottom:1px solid var(--line)}
 .cases-summary dd{margin:0;font-weight:700;white-space:nowrap}
-.cases-summary p{position:relative;color:var(--accent);font-weight:500;padding-left:1.38em;margin-top:1.8em}
+.cases-summary p{position:relative;color:#ff837b;font-weight:500;padding-left:1.38em;margin-top:1.8em}
 .cases-summary p::before{content:"";position:absolute;left:0;top:.43em;width:.58em;height:.58em;background:currentColor}
-.cases-next{width:100%;text-align:left;gap:3%;padding-block:clamp(1.6rem,3vw,4rem);margin-top:clamp(2rem,4vw,5rem);border-top:1px solid var(--line)}
-.cases-next strong{font-size:clamp(1.3rem,2.35vw,2.6rem);letter-spacing:-.045em;line-height:1.12}
-.cases-next svg{margin-left:auto;color:var(--accent)}
-.cases-next:hover strong{color:var(--accent)}
+.cases-next{justify-content:center;gap:.8em;text-align:left}
+.cases-next span{color:#bec1c6}
+.cases-next strong{font-size:1.08em;letter-spacing:.012em}
+.cases-next svg{width:1.6em;color:#ff837b}
+@media(max-width:1120px){
+  .cases-next{flex-direction:column;gap:.15em}
+  .cases-next svg{display:none}
+}
 @media(max-width:960px){
   .cases-story{gap:5%;grid-template-columns:1.2fr 1fr}
   .cases-hook p{max-width:45vw}
 }
 @media(max-width:760px){
-  .cases-stage{min-height:32rem;padding-block:2.5rem 1rem}
+  .cases{--floor:1rem}
+  .cases-stage{min-height:32rem;padding-top:2.5rem}
   .cases-label{font-size:.78rem;gap:1em;letter-spacing:.16em}
   .cases-photo{object-position:78% center}
   .cases-photo.coffee{object-position:69% center}
-  .cases-cover::after{background:linear-gradient(180deg,#040b16c9 0%,#040b1655 34%,#040b161c 51%,#020612db 91%),linear-gradient(90deg,#05081663,transparent)}
-  .cases-hook h2{font-size:min(16vw,5.25rem)}
+  .cases-cover::after{background:linear-gradient(to top,var(--night) 1%,transparent 26%),linear-gradient(180deg,#040b16c9 0%,#040b1655 34%,#040b161c 51%,#020612db 91%),linear-gradient(90deg,#05081663,transparent)}
+  .cases-hook h2{font-size:min(15.5vw,5.25rem)}
   .cases-hook em{font-size:.5em}
   .cases-hook p{font-size:clamp(1.1rem,4.9vw,1.35rem);max-width:21em;margin:0 0 1.4rem}
   .cases-stage>div[aria-live],.cases-hook{display:flex;flex-direction:column;flex:1}
   .cases-hook{justify-content:space-between;gap:8.4rem}
   .cases-controls{font-size:1rem}
-  .cases-pager{gap:.55em}
+  .cases-pager{gap:.45em}
   .cases-pager button{width:44px}
   .cases-pager svg{width:24px}
   .cases-toggle{gap:.4em}
@@ -65,18 +79,21 @@
   .cases-summary dl{font-size:1rem}
   .cases-summary p{margin-top:1.25rem}
   .cases-story h3+p{margin-top:1.2em}
-  .cases-next{display:grid;grid-template-columns:1fr auto;gap:.6rem}
-  .cases-next svg{grid-area:1/2/3/3;width:30px}
+  #cases-body:not([hidden])+.cases-controls{display:grid;grid-template-columns:1fr auto;row-gap:1rem}
+  .cases-next{grid-column:1/-1;grid-row:1;display:grid;grid-template-columns:1fr auto;gap:.3rem;text-align:left}
+  .cases-next svg{display:block;grid-area:1/2/3/3;width:28px}
+  .cases-toggle{white-space:nowrap}
 }
 @media(max-width:500px){
   .cases-stage{min-height:clamp(32rem,137vw,38rem)}
   .cases-photo{height:75%;top:21%;object-position:71% center;mask-image:linear-gradient(transparent,#000 23%,#000 80%,transparent)}
   .cases-photo.coffee{top:10%;height:79%;object-position:67% center}
 }
-@media(max-width:370px){
+@media(max-width:385px){
   .cases-pager{gap:.25em}
+  .cases-pager button{width:38px}
   .cases-toggle svg{width:17px}
-  .cases-controls{font-size:.92rem}
+  .cases-controls{font-size:.875rem}
 }
 @media(prefers-reduced-motion:no-preference){
   .cases-hook:not([hidden]),.cases-story:not([hidden]){animation:cases-in .4s ease-out}

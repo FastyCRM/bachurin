@@ -9,8 +9,8 @@
   <link rel="icon" href="assets/b.svg" type="image/svg+xml">
   <link rel="preload" href="assets/film-01-storm.webp" as="image">
   <link rel="stylesheet" href="main.css?v=81">
-  <link rel="stylesheet" href="stories.css?v=1">
-  <script defer src="stories.js?v=1"></script>
+  <link rel="stylesheet" href="stories.css?v=2">
+  <script defer src="stories.js?v=2"></script>
   <script defer src="main.js?v=80"></script>
   <script defer src="mark.js?v=77"></script>
 </head>
@@ -119,23 +119,12 @@
       <p class="cases-label">Расчётный пример</p>
       <div aria-live="polite" aria-atomic="true">
         <div class="cases-hook">
-          <h2><span>−</span>800&thinsp;000&thinsp;₽<em>выручки в месяц</em></h2>
+          <h2><span>−</span>800&nbsp;000&nbsp;₽<em>выручки в месяц</em></h2>
           <p>Каждый месяц 300 зрителей исчезали в&nbsp;одном шаге от&nbsp;оплаты.</p>
         </div>
         <div class="cases-hook" hidden>
-          <h2><span>−</span>50%<em>повторных продаж</em></h2>
+          <h2><span>−</span>50&nbsp;%<em>повторных продаж</em></h2>
           <p>Зрители, которые платили рублями, возвращались за&nbsp;вторым концертом вдвое реже. Почему?</p>
-        </div>
-      </div>
-      <div class="cases-controls">
-        <button class="cases-toggle" type="button" aria-expanded="false" aria-controls="cases-body">
-          <svg width="22" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19m-8-8 8 8 8-8"/></svg>
-          <span>Читать историю</span>
-        </button>
-        <div class="cases-pager">
-          <button type="button" aria-label="Предыдущая история"><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path d="M28 12H2m9-9-9 9 9 9"/></svg></button>
-          <span class="cases-count">01</span><span aria-hidden="true">/</span>02
-          <button type="button" aria-label="Следующая история"><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path d="M2 12h26m-9-9 9 9-9 9"/></svg></button>
         </div>
       </div>
     </div>
@@ -154,10 +143,10 @@
         <dl>
           <div><dt>Этап</dt><dd>Эксплуатация</dd></div>
           <div><dt>Поиск причины</dt><dd>2 недели</dd></div>
-          <div><dt>Мои услуги</dt><dd>250&thinsp;000 ₽/мес.</dd></div>
-          <div><dt>Доплата за исправление</dt><dd>0 ₽</dd></div>
+          <div><dt>Мои услуги</dt><dd>250&nbsp;000&nbsp;₽/мес.</dd></div>
+          <div><dt>Доплата за исправление</dt><dd>0&nbsp;₽</dd></div>
         </dl>
-        <p>Подрядчик исправил ошибку за&nbsp;свой счёт. При среднем чеке 2&thinsp;667&nbsp;₽ это даёт шанс вернуть около 800&thinsp;000&nbsp;₽ выручки в&nbsp;месяц.</p>
+        <p>Подрядчик исправил ошибку за&nbsp;свой счёт. При среднем чеке 2&nbsp;667&nbsp;₽ это даёт шанс вернуть около 800&nbsp;000&nbsp;₽ выручки в&nbsp;месяц.</p>
       </div>
     </article>
     <article class="cases-story" hidden>
@@ -173,17 +162,28 @@
         <dl>
           <div><dt>Этап</dt><dd>Развитие</dd></div>
           <div><dt>Сопровождение</dt><dd>2 месяца</dd></div>
-          <div><dt>Мои услуги за два месяца</dt><dd>500&thinsp;000 ₽</dd></div>
-          <div><dt>Доработка сервиса</dt><dd>350&thinsp;000 ₽</dd></div>
+          <div><dt>Мои услуги за два месяца</dt><dd>500&nbsp;000&nbsp;₽</dd></div>
+          <div><dt>Доработка сервиса</dt><dd>350&nbsp;000&nbsp;₽</dd></div>
         </dl>
-        <p>Если каждый месяц за&nbsp;вторым концертом вернутся ещё 200&nbsp;зрителей при чеке 2&thinsp;000&nbsp;₽, за&nbsp;год сервис получит дополнительно 4,8&nbsp;млн&nbsp;₽ выручки.</p>
+        <p>Если каждый месяц за&nbsp;вторым концертом вернутся ещё 200&nbsp;зрителей при чеке 2&nbsp;000&nbsp;₽, за&nbsp;год сервис получит дополнительно 4,8&nbsp;млн&nbsp;₽ выручки.</p>
       </div>
     </article>
+  </div>
+  <div class="wrap cases-controls">
+    <button class="cases-toggle" type="button" aria-expanded="false" aria-controls="cases-body">
+      <svg width="22" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v19m-8-8 8 8 8-8"/></svg>
+      <span>Читать историю</span>
+    </button>
     <button type="button" class="cases-next">
       <span>Следующая история</span>
-      <strong>−50% повторных продаж</strong>
+      <strong>−&#8239;50&nbsp;% повторных продаж</strong>
       <svg width="40" height="24" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12h36m-9-9 9 9-9 9"/></svg>
     </button>
+    <div class="cases-pager">
+      <button type="button" aria-label="Предыдущая история"><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path d="M28 12H2m9-9-9 9 9 9"/></svg></button>
+      <span class="cases-count">01</span><span aria-hidden="true">/</span>02
+      <button type="button" aria-label="Следующая история"><svg width="30" height="24" viewBox="0 0 30 24" aria-hidden="true"><path d="M2 12h26m-9-9 9 9-9 9"/></svg></button>
+    </div>
   </div>
 </section>
 <section class="chapter dark independence" id="independence">
