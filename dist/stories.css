@@ -11,8 +11,6 @@
 .cases.second .coffee{opacity:1}
 .cases-cover::after{content:"";z-index:-1;background:linear-gradient(to top,var(--night) 1%,transparent 32%),linear-gradient(90deg,#0309118c 0%,#02091155 44%,transparent 67%)}
 .cases-stage{min-height:clamp(32rem,47vw,53rem);display:flex;flex-direction:column;align-items:flex-start;padding-block:clamp(3.25rem,6vw,7.5rem) calc(var(--floor) + 48px)}
-.cases-label{font-size:.875rem;font-weight:600;display:flex;gap:1.3em;align-items:center;letter-spacing:.21em;text-transform:uppercase;margin-bottom:clamp(1.4rem,2.2vw,3rem)}
-.cases-label::before{content:"";background:var(--accent-on-dark);width:3.6em;height:2px}
 .cases-hook h2{font:700 clamp(4rem,8.35vw,9.7rem)/1 'Helvetica Neue',Arial,sans-serif;letter-spacing:.012em;word-spacing:-.075em;font-variant-numeric:tabular-nums;white-space:nowrap;color:#fdfcf9;text-align:left}
 .cases-hook h2 span{color:#c73d43;position:relative;bottom:.09em;margin-inline:-.035em .065em}
 .cases-hook em{display:block;font:italic .448em/1.14 Georgia,'Times New Roman',serif;letter-spacing:-.03em;word-spacing:normal;margin-top:.1em}
@@ -60,7 +58,6 @@
 @media(max-width:760px){
   .cases{--floor:1rem}
   .cases-stage{min-height:32rem;padding-top:2.5rem}
-  .cases-label{font-size:.78rem;gap:1em;letter-spacing:.16em}
   .cases-photo{object-position:78% center}
   .cases-photo.coffee{object-position:69% center}
   .cases-cover::after{background:linear-gradient(to top,var(--night) 1%,transparent 26%),linear-gradient(180deg,#040b16c9 0%,#040b1655 34%,#040b161c 51%,#020612db 91%),linear-gradient(90deg,#05081663,transparent)}
