@@ -43,12 +43,7 @@
     body.hidden = !body.hidden;
     toggle.setAttribute('aria-expanded', String(!body.hidden));
     toggle.querySelector('span').textContent = body.hidden ? 'Читать историю' : 'Свернуть историю';
-    if (body.hidden) return showCover();
-
-    const top = document.getElementById('topbar').offsetHeight + 32;
-    const distance = Math.min(gallery.getBoundingClientRect().bottom - innerHeight,
-      body.getBoundingClientRect().top - top);
-    if (distance > 0) scrollBy({top:distance, behavior:motion.matches ? 'instant' : 'smooth'});
+    showCover();
   });
 
   gallery.querySelectorAll('.cases-pager button').forEach((button, i) => {
