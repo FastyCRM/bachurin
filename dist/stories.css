@@ -97,3 +97,13 @@
 @media(prefers-reduced-motion:reduce){
   .cases-photo,.cases-toggle svg{transition:none}
 }
+
+/* Суммы в каждой истории сравниваются в одном масштабе. */
+.economics dl div{--bar:var(--mint);margin-bottom:1.1em}
+.economics dl div+div{--bar:#ff968f}
+.economics dl div+div dd::before{content:"−";color:#bec1c6;margin-right:.1em}
+.economics dl div:last-child{--bar:#e1b98a}
+.economics .balance{display:flex;align-items:baseline;justify-content:space-between;gap:.3em 1em;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:.8em}
+.economics .balance b{font-size:1.36em;line-height:1.2;white-space:nowrap;color:var(--mint)}
+.economics.negative .balance b{color:#ff968f}
+.economics small{display:block;margin-top:1em;line-height:1.4;color:#adb3bc}
