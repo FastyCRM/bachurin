@@ -5,7 +5,14 @@
   const toggle = gallery.querySelector('.cases-toggle');
   const body = document.getElementById('cases-body');
   const next = gallery.querySelector('.cases-next');
-  const headlines = ['−\u202f800\u00a0000\u00a0₽ выручки в месяц', '−\u202f50\u00a0% повторных продаж'];
+  const photos = gallery.querySelectorAll('.cases-photo');
+  const headlines = [...hooks].map(hook => {
+    const heading = hook.querySelector('h2');
+    return [...heading.childNodes].map(node =>
+      (node.nodeName === 'EM' ? ' ' : '') + node.textContent
+    ).join('');
+  });
+  gallery.querySelector('.cases-total').textContent = String(articles.length).padStart(2, '0');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   let active = 0;
 
@@ -15,7 +22,15 @@
 
   function change(step) {
     active = (active + step + articles.length) % articles.length;
-    gallery.classList.toggle('second', active === 1);
+    const photo = photos[active];
+    if (!photo.hasAttribute('src')) photo.src = photo.dataset.src;
+    photo.decode().then(() => {
+      if (photos[active] === photo) {
+        photos.forEach(item => item.classList.toggle('current', item === photo));
+      }
+    }).catch(() => {
+      if (photos[active] === photo) photos.forEach(item => item.classList.remove('current'));
+    });
     hooks.forEach((hook, i) => {
       hook.hidden = articles[i].hidden = i !== active;
     });
